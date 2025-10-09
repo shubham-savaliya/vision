@@ -18,7 +18,7 @@
     </style>
 
     <asp:DataList ID="dataList1" runat="server" RepeatColumns="4" CellPadding="10"
-        RepeatDirection="Horizontal" CssClass="product-grid" Width="1566px">
+        RepeatDirection="Horizontal" CssClass="product-grid" Width="1566px" OnSelectedIndexChanged="dataList1_SelectedIndexChanged">
         <ItemTemplate>
             <div class="card" style="width: 18rem; margin: 10px;">
                 <!-- Product Image -->
@@ -29,6 +29,9 @@
                     <h5 class="card-title"><%# Eval("Name") %></h5>
                     <p class="card-text"><%# Eval("Description") %></p>
                     <p class="price"><b>Price:</b> $<%# Eval("Price") %></p>
+                    <asp:LinkButton ID="lnkviewDetail" runat="server" CommandArgument="cmd_view">ViewDetails</asp:LinkButton><br />
+                    <asp:LinkButton ID="lnkaddToCart" runat="server" CommandArgument="cmd_adc">Add to Cart</asp:LinkButton>
+                    
                 </div>
             </div>
         </ItemTemplate>

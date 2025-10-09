@@ -69,4 +69,17 @@ public partial class shop : System.Web.UI.Page
         ViewState["Id"] = currentpage;
         displayProduct();
     }
+
+    protected void dataList1_SelectedIndexChanged(object sender, EventArgs e)
+    {
+
+    }
+    protected void DataList1_ItemCommand(object source, DataListCommandEventArgs e)
+    {
+        if (e.CommandName == "cmd_view")
+        {
+            int id = Convert.ToInt16(e.CommandArgument);
+            Response.Redirect("viewDetail.aspx?id=" + id);
+        }
+    }
 }
